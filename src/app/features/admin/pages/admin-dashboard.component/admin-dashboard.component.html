@@ -1,0 +1,24 @@
+<app-admin-cards
+    [totalItems]="totalItems"
+    [totalRevenue]="totalRevenue"
+    [pendingCount]="pendingCount"
+    [processingCount]="processingCount"
+    [completedCount]="completedCount"
+    [cancelledCount]="cancelledCount"
+    [rejectedCount]="rejectedCount"
+    [paidCount]="paidCount"
+></app-admin-cards>
+
+<app-admin-item-filter
+  (filterChanged)="onFilterChange($event)">
+</app-admin-item-filter>
+
+<app-admin-items-table [orderItems]="orderItems"></app-admin-items-table>
+
+<div class="pagination">
+    <button class="page-btn" (click)="previousPage()"><</button>
+    <span class="page-number">Page {{ currentPage }} of {{ pages }}</span>
+    <button class="page-btn" (click)="nextPage()">></button>
+</div>
+
+<app-admin-erning-chart></app-admin-erning-chart>

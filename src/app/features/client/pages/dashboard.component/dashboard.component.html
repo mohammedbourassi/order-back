@@ -1,0 +1,27 @@
+<div class="main">
+
+    <div class="container1">
+        <app-stats-cards 
+            [totalItems]="totalItems"
+            [pendingCount]="pendingCount"
+            [cancelledCount]="cancelledCount"
+            [processingCount]="processingCount"
+            [totalPay]="totalPay"
+            [refundedAmount]="refundedAmount"
+            [refundedCount]="refundedCount"
+        ></app-stats-cards>
+        
+        <h2 class="title">
+            Orders History :
+        </h2>
+        
+            <app-orders-table [orders]="orders"></app-orders-table>
+            
+        <div class="pagination">
+            <button class="page-btn" (click)="previousPage()"><</button>
+            <span class="page-number">Page {{ currentPage }} of {{ pages }}</span>
+            <button class="page-btn" (click)="nextPage()">></button>
+        </div>
+
+    </div>
+</div>

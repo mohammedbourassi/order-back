@@ -1,0 +1,6 @@
+<app-admin-item-details
+  *ngIf="order"
+  [order]="order"
+  (pay)="onPayFreelancer(order.id)"
+  (refund)="onRefundBuyer(order.id)">
+</app-admin-item-details>

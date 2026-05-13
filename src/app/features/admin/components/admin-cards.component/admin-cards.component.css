@@ -1,0 +1,193 @@
+/* =========================
+   Dashboard Layout
+========================= */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 50px;
+}
+
+/* =========================
+   Card Base Style
+========================= */
+
+.card {
+  position: relative;
+  overflow: hidden;
+
+  background: #121A2B;
+  border: 1px solid #1E2A40;
+
+  border-radius: 22px;
+  padding: 24px;
+
+  color: #E5E7EB;
+
+  transition: all 0.35s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+/* Glow effect */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+
+  width: 180px;
+  height: 180px;
+
+  background: radial-gradient(
+    circle,
+    rgba(59, 164, 216, 0.18),
+    transparent 70%
+  );
+
+  transition: 0.4s ease;
+}
+
+/* Hover Animation */
+.card:hover {
+  transform: translateY(-8px);
+
+  border-color: #3BA4D8;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.35),
+    0 0 20px rgba(59,164,216,0.15);
+}
+
+.card:hover::before {
+  transform: scale(1.2);
+}
+
+/* =========================
+   Accent Variants
+========================= */
+
+/* Main Blue */
+.card.blue {
+  border-left: 4px solid #3BA4D8;
+}
+
+/* Luxury Gold */
+.card.yellow {
+  border-left: 4px solid #D4A73C;
+}
+
+/* Purple */
+.card.purple {
+  border-left: 4px solid #8B5CF6;
+}
+
+/* Orange */
+.card.orange {
+  border-left: 4px solid #F59E0B;
+}
+
+/* Red */
+.card.red {
+  border-left: 4px solid #EF4444;
+}
+
+/* Green */
+.card.green {
+  border-left: 4px solid #22C55E;
+}
+
+/* =========================
+   Content
+========================= */
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Small title */
+.card h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  color: #9CA3AF;
+
+  letter-spacing: 0.3px;
+}
+
+/* Big value */
+.card p {
+  margin-top: 10px;
+
+  font-size: 30px;
+  font-weight: 700;
+
+  color: #FFFFFF;
+}
+
+/* =========================
+   Icons
+========================= */
+
+.card i {
+  font-size: 42px;
+
+  color: #3BA4D8;
+
+  opacity: 0.9;
+
+  transition: 0.3s ease;
+}
+
+/* Gold icon on yellow card */
+.card.yellow i {
+  color: #D4A73C;
+}
+
+/* Hover animation */
+.card:hover i {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 10px rgba(59,164,216,0.45));
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 1200px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card p {
+    font-size: 24px;
+  }
+
+  .card i {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}

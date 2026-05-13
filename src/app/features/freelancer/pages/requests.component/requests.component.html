@@ -1,0 +1,65 @@
+<div class="main">
+    
+    <div class="container1">
+
+        <app-request-cards 
+            [totalItems]="totalItems"
+            [totalRevenue]="totalRevenue"
+            [pendingCount]="pendingCount"
+            [processingCount]="processingCount"
+            [completedCount]="completedCount"
+            [cancelledCount]="cancelledCount"
+            [rejectedCount]="rejectedCount"
+            [paidCount]="paidCount"
+            
+        ></app-request-cards>
+
+        <h2 class="title">
+            Requests :
+        </h2>
+        <div>
+        <div class="filters">
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            placeholder="Search Item..."
+            [(ngModel)]="search"
+        />
+
+        <!-- STATUS -->
+        <select [(ngModel)]="status">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="rejected">Rejected</option>
+            <option value="paid">Paid</option>
+            <option value="refunded">Refunded</option>
+        </select>
+
+        <!-- BUTTON -->
+        <button (click)="applyFilters()">
+            Filter
+        </button>
+
+        <button (click)="resetFilters()">
+            Reset
+        </button>
+
+        </div>
+    </div>
+        
+    <app-request-table [orderItems]="orderItems"></app-request-table>
+            
+        <div class="pagination">
+            <button class="page-btn" (click)="previousPage()"><</button>
+            <span class="page-number">Page {{ currentPage }} of {{ pages }}</span>
+            <button class="page-btn" (click)="nextPage()">></button>
+        </div>
+
+    </div>
+
+    <app-earnings-chart></app-earnings-chart>
+</div>

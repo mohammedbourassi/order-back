@@ -1,0 +1,28 @@
+<table class="order-history-table">
+    <thead>
+        <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Date</th>
+            <th scope="col">Item</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="th-right">Unit Price</th>
+            <th scope="col" class="th-right">Freelancer</th>
+            <th scope="col" class="th-right">Client</th>
+            <th scope="col" class="th-right">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (item of orderItems; track $index) {
+        <tr>
+            <td class="order-id"><a href="#">#{{ item.id }}</a></td>
+            <td>{{ item.created_at | date:'medium' }}</td>
+            <td>{{ item.title }}</td>
+            <td><span [ngClass]="getStatusClass(item.status)">{{ item.status }}</span></td>
+            <td class="total-amount">{{ item.unit_price}} DH</td>
+            <td class="total-amount">{{ item.seller_profile_id }}</td>
+            <td class="total-amount">{{ item.buyer_id }}</td>
+            <td class="action-link"><a [routerLink]="['/admin/dashboard/order', item.id]">View Details</a></td>
+        </tr>
+        }
+    </tbody>
+</table>

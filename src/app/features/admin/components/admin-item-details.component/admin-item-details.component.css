@@ -1,0 +1,246 @@
+:root {
+  --primary: #0f1c2e;
+  --accent-gold: #d4a73c;
+  --accent-blue: #3ba4d8;
+
+  --bg-dark: #0b1220;
+  --card: #121a2b;
+  --border: #1e2a40;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #ef4444;
+
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* PAGE */
+body {
+  background: var(--bg-dark);
+  font-family: "Poppins", sans-serif;
+  color: var(--text-primary);
+}
+
+/* CARD */
+.order-card {
+  max-width: 750px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, #121a2b, #0b1220);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle glow */
+.order-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 164, 216, 0.15),
+    transparent 70%
+  );
+}
+
+/* HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border: 1px solid transparent;
+}
+
+/* dynamic statuses */
+.status.complete {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--success);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.status.pending {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+.status.cancelled {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+/* BODY */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ROWS */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 14px;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+
+  transition: 0.25s ease;
+}
+
+.info-row:hover {
+  border-color: rgba(59, 164, 216, 0.25);
+  background: rgba(59, 164, 216, 0.05);
+  transform: translateX(2px);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* SPECIAL TEXT */
+.price {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.pending {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+/* DIVIDER */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+
+/* SECTION TITLE */
+h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+h3::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin-top: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-gold),
+    transparent
+  );
+}
+
+/* ACTIONS */
+.card-actions {
+  max-width: 750px;
+  margin: 20px auto 0;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+/* BUTTON BASE */
+.action-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  border: none;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* PAY */
+.pay-btn {
+  background-image: linear-gradient(135deg, var(--accent-gold), #e7c468);
+  color: #111827;
+}
+
+.pay-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(212, 167, 60, 0.3);
+}
+
+/* REFUND */
+.refund-btn {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.refund-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.2);
+  transform: translateY(-2px);
+}
+
+/* DISABLED */
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+}

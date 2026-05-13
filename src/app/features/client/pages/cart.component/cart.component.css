@@ -1,0 +1,167 @@
+:root {
+  --primary: #0f1c2e;
+  --accent-gold: #d4a73c;
+  --accent-blue: #3ba4d8;
+
+  --bg-dark: #0b1220;
+  --card: #121a2b;
+  --border: #1e2a40;
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+
+  --danger: #ef4444;
+  --success: #22c55e;
+
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* PAGE BACKGROUND */
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+}
+
+/* TITLE */
+h1 {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+p.text-muted {
+  color: var(--text-secondary) !important;
+}
+
+/* CARDS */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59, 164, 216, 0.3);
+}
+
+/* CART ITEMS WRAPPER */
+#cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ITEM ROW */
+#item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+
+  transition: 0.25s ease;
+}
+
+#item:hover {
+  border-color: rgba(59, 164, 216, 0.3);
+  background: rgba(59, 164, 216, 0.05);
+}
+
+/* TITLE */
+#item h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* PRICE TEXT */
+#item p {
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* QUANTITY */
+.qty {
+  display: inline-block;
+  min-width: 30px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* BUTTONS */
+.btn {
+  border-radius: 10px !important;
+  transition: all 0.25s ease;
+}
+
+/* + / - buttons */
+.btn-outline-secondary {
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(59, 164, 216, 0.3);
+}
+
+/* REMOVE BUTTON */
+.btn-outline-danger {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.btn-outline-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+/* ORDER SUMMARY */
+.col-lg-4 .card {
+  position: sticky;
+  top: 20px;
+}
+
+/* TOTAL */
+#total {
+  color: var(--accent-gold);
+  font-size: 1.2rem;
+}
+
+/* ORDER BUTTON */
+.btn-success {
+  background-image: linear-gradient(135deg, var(--accent-gold), #e7c468);
+  border: none;
+  color: #04130d;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(212, 167, 60, 0.25);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  #item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .col-lg-4 .card {
+    position: static;
+  }
+}

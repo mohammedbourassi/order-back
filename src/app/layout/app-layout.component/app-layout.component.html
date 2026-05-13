@@ -1,0 +1,116 @@
+<!-- dashboard-layout.component.html -->
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="logo/logo.png" class="logo">
+          <span class="logo-text" *ngIf="!isSidebarCollapsed">QDAY</span>
+        </div>
+        
+        <button class="collapse-btn-inside" (click)="toggleSidebar()">
+        <lucide-icon [img]="ArrowLeft"></lucide-icon>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ng-container *ngFor="let item of filteredMenuItems">
+
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="nav-item"
+        >
+
+          <span class="nav-icon">
+            <lucide-icon [img]="item.icon"></lucide-icon>
+          </span>
+
+          <span class="nav-label" *ngIf="!isSidebarCollapsed">
+            {{ item.label }}
+          </span>
+
+        </a>
+
+      </ng-container>
+    </nav>
+
+    <div class="sidebar-footer" *ngIf="!isSidebarCollapsed">
+      <div class="user-card">
+        <div class="avatar">A</div>
+
+        <div class="user-info">
+          <h4>Adam</h4>
+          <p>User</p>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-content">
+
+    <!-- Navbar -->
+    <header class="top-navbar">
+
+      <button class="collapse-btn" (click)="toggleSidebar()">
+        ☰
+      </button>
+
+      <div class="navbar-right">
+
+        <div class="search-box">
+
+          <input
+            type="text"
+            placeholder="Search..."
+            (input)="onSearchChange($event.target.value)"
+            (focus)="showDropdown = true"
+          />
+
+          <div class="search-dropdown" *ngIf="showDropdown">
+
+            <div
+              class="search-item"
+              *ngFor="let item of filteredResults"
+              (click)="goTo(item.route)"
+            >
+              {{ item.label }}
+            </div>
+
+          </div>
+
+        </div>
+
+        <button class="notification-btn">
+          <lucide-icon [img]="Bell"></lucide-icon>
+        </button>
+
+        <button class="profile-btn">
+          <span class="profile-avatar">A</span>
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- Page Content -->
+    <main class="content-area">
+        <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        © 2026 QDAY website — Designed with Angular
+      </p>
+    </footer>
+
+  </div>
+
+</div>

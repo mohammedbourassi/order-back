@@ -1,0 +1,186 @@
+/* =========================
+   FILTERS BAR
+========================= */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  align-items: center;
+
+  margin-bottom: 22px;
+
+  padding: 16px;
+
+  background: #121A2B;
+
+  border: 1px solid #1E2A40;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* =========================
+   INPUTS / SELECTS
+========================= */
+
+.filters input,
+.filters select {
+  background: #0F172A;
+
+  color: #E5E7EB;
+
+  border: 1px solid #1E2A40;
+
+  padding: 10px 12px;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+/* placeholder */
+.filters input::placeholder {
+  color: #6B7280;
+}
+
+/* hover */
+.filters input:hover,
+.filters select:hover {
+  border-color: #3BA4D8;
+}
+
+/* focus */
+.filters input:focus,
+.filters select:focus {
+  border-color: #3BA4D8;
+
+  box-shadow: 0 0 0 3px rgba(59,164,216,0.12);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.filters button {
+  padding: 10px 14px;
+
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    #3BA4D8,
+    #2563eb
+  );
+
+  color: #0B1220;
+
+  font-weight: 600;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 6px 18px rgba(59,164,216,0.25);
+}
+
+.filters button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 25px rgba(59,164,216,0.35);
+}
+
+/* =========================
+   PAGINATION CONTAINER
+========================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 28px;
+
+  padding: 16px;
+
+  background: #121A2B;
+
+  border: 1px solid #1E2A40;
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* =========================
+   PAGINATION BUTTONS
+========================= */
+
+.pagination button {
+  background: #0F172A;
+
+  color: #E5E7EB;
+
+  border: 1px solid #1E2A40;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* hover */
+.pagination button:hover {
+  border-color: #3BA4D8;
+
+  color: #FFFFFF;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 0 18px rgba(59,164,216,0.15);
+}
+
+/* active page */
+.pagination button.active {
+  background: linear-gradient(
+    135deg,
+    #D4A73C,
+    #b88920
+  );
+
+  color: #0B1220;
+
+  border: none;
+}
+
+/* disabled */
+.pagination button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}

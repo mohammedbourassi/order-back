@@ -1,0 +1,177 @@
+/* =========================
+   DASHBOARD GRID
+========================= */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+
+  margin-bottom: 50px;
+}
+
+/* =========================
+   CARD BASE (DARK LUXURY)
+========================= */
+
+.card {
+  position: relative;
+  overflow: hidden;
+
+  background: #121A2B;
+
+  border: 1px solid #1E2A40;
+
+  border-radius: 22px;
+
+  padding: 22px;
+
+  color: #E5E7EB;
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+
+  transition: all 0.3s ease;
+}
+
+/* glow effect */
+.card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -120px;
+  right: -120px;
+
+  width: 240px;
+  height: 240px;
+
+  background: radial-gradient(
+    circle,
+    rgba(59,164,216,0.12),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* hover */
+.card:hover {
+  transform: translateY(-7px);
+
+  border-color: #3BA4D8;
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,0.45),
+    0 0 22px rgba(59,164,216,0.12);
+}
+
+/* =========================
+   ACCENT COLORS (MODERN STYLE)
+========================= */
+
+.card.blue {
+  border-left: 4px solid #3BA4D8;
+}
+
+.card.purple {
+  border-left: 4px solid #8B5CF6;
+}
+
+.card.orange {
+  border-left: 4px solid #F59E0B;
+}
+
+.card.red {
+  border-left: 4px solid #EF4444;
+}
+
+.card.green {
+  border-left: 4px solid #22C55E;
+}
+
+.card.yellow {
+  border-left: 4px solid #D4A73C;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* title */
+.card h3 {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #9CA3AF;
+
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* value */
+.card p {
+  margin-top: 8px;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  color: #FFFFFF;
+}
+
+/* =========================
+   ICON
+========================= */
+
+.card i {
+  font-size: 42px;
+
+  color: #3BA4D8;
+
+  opacity: 0.9;
+
+  transition: 0.3s ease;
+}
+
+/* gold icon for yellow */
+.card.yellow i {
+  color: #D4A73C;
+}
+
+/* hover icon animation */
+.card:hover i {
+  transform: scale(1.1);
+
+  filter: drop-shadow(0 0 10px rgba(59,164,216,0.35));
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+}

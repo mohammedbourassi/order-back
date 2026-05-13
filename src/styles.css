@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-main: #0B1220;
+  --card-bg: #121A2B;
+  --border: #1E2A40;
+  --gold: #D4A73C;
+  --blue: #3BA4D8;
+  --text: #E5E7EB;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text);
+}
+
+html, body {
+  overflow-x: hidden;
+}

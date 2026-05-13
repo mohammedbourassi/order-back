@@ -1,0 +1,219 @@
+/* =========================
+   FREELANCER CARD
+========================= */
+
+.freelancer-card {
+  position: relative;
+  overflow: hidden;
+
+  background: #121A2B;
+
+  border: 1px solid #1E2A40;
+
+  padding: 22px;
+
+  border-radius: 22px;
+
+  margin-bottom: 20px;
+
+  color: #E5E7EB;
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+
+  transition: all 0.3s ease;
+}
+
+/* glow */
+.freelancer-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: -120px;
+  right: -120px;
+
+  width: 240px;
+  height: 240px;
+
+  background: radial-gradient(
+    circle,
+    rgba(59,164,216,0.12),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* hover */
+.freelancer-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #3BA4D8;
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,0.45),
+    0 0 20px rgba(59,164,216,0.12);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+
+  margin-bottom: 15px;
+
+  color: #FFFFFF;
+
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   INFO TEXT
+========================= */
+
+.info-grid p {
+  margin: 6px 0;
+
+  color: #9CA3AF;
+
+  font-size: 14px;
+}
+
+/* =========================
+   STATUS BADGES (MODERN PILLS)
+========================= */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 12px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+
+  border: 1px solid transparent;
+}
+
+/* pending */
+.status.pending {
+  background: rgba(212,167,60,0.12);
+  color: #D4A73C;
+  border-color: rgba(212,167,60,0.25);
+}
+
+/* processing */
+.status.processing {
+  background: rgba(59,164,216,0.12);
+  color: #3BA4D8;
+  border-color: rgba(59,164,216,0.25);
+}
+
+/* completed */
+.status.completed {
+  background: rgba(34,197,94,0.12);
+  color: #22C55E;
+  border-color: rgba(34,197,94,0.25);
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.actions {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+/* base button */
+button {
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  border: 1px solid #1E2A40;
+
+  cursor: pointer;
+
+  font-weight: 600;
+  font-size: 13px;
+
+  transition: all 0.25s ease;
+}
+
+/* ACCEPT */
+.accept-btn {
+  background: rgba(34,197,94,0.15);
+  color: #22C55E;
+
+  border-color: rgba(34,197,94,0.3);
+}
+
+.accept-btn:hover {
+  background: #22C55E;
+  color: #0B1220;
+
+  box-shadow: 0 0 15px rgba(34,197,94,0.25);
+}
+
+/* REJECT */
+.reject-btn {
+  background: rgba(239,68,68,0.15);
+  color: #EF4444;
+
+  border-color: rgba(239,68,68,0.3);
+}
+
+.reject-btn:hover {
+  background: #EF4444;
+  color: #0B1220;
+
+  box-shadow: 0 0 15px rgba(239,68,68,0.25);
+}
+
+/* COMPLETE */
+.complete-btn {
+  background: rgba(59,164,216,0.15);
+  color: #3BA4D8;
+
+  border-color: rgba(59,164,216,0.3);
+}
+
+.complete-btn:hover {
+  background: #3BA4D8;
+  color: #0B1220;
+
+  box-shadow: 0 0 15px rgba(59,164,216,0.25);
+}
+
+/* hover lift */
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

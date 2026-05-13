@@ -1,0 +1,13 @@
+<h2>Monthly Earnings</h2>
+
+<select (change)="onYearChange($event)">
+  @for (y of years; track y) {
+    <option [value]="y">
+      {{ y }}
+    </option>
+  }
+</select>
+
+<div class="chart-container">
+  <canvas id="earningsChart"></canvas>
+</div>

@@ -1,0 +1,99 @@
+<div class="order-card">
+  <div class="card-header">
+    <h2>{{ order.title }}</h2>
+    <span class="status" [ngClass]="order.status">
+      {{ order.status }}
+    </span>
+  </div>
+
+  <div class="card-body">
+
+    <div class="info-row">
+      <span class="label">Item ID:</span>
+      <span>{{ order.id }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Item Type:</span>
+      <span>{{ order.item_type }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Service ID:</span>
+      <span>{{ order.service_id }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Unit Price:</span>
+      <span>${{ order.unit_price }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Seller Profile:</span>
+      <span>#{{ order.seller_profile_id }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Updated At:</span>
+      <span>{{ order.updated_at | date:'medium' }}</span>
+    </div>
+
+    <hr />
+
+    <h3>Order Details</h3>
+
+    <div class="info-row">
+      <span class="label">Order ID:</span>
+      <span>#{{ order.order_id.id }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Buyer ID:</span>
+      <span>#{{ order.order_id.buyer_id }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Total Amount:</span>
+      <span class="price">
+        ${{ order.order_id.total_amount }}
+      </span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Order Status:</span>
+      <span class="pending">
+        {{ order.order_id.status }}
+      </span>
+    </div>
+
+    <div class="info-row">
+      <span class="label">Created At:</span>
+      <span>
+        {{ order.order_id.created_at | date:'medium' }}
+      </span>
+    </div>
+
+  </div>
+</div>
+
+<div class="card-actions">
+  <!-- Active only when status = complete -->
+  <button
+    class="action-btn pay-btn"
+    [disabled]="order.status !== 'completed'"
+    [class.active]="order.status === 'completed'"
+    (click)="payFreelancer()"
+  >
+    Pay Freelancer
+  </button>
+
+  <!-- Active only when status = canceled -->
+  <button
+    class="action-btn refund-btn"
+    [disabled]="order.status !== 'cancelled'"
+    [class.active]="order.status === 'cancelled'"
+    (click)="refundClient()"
+  >
+    Refund Client
+  </button>
+</div> 

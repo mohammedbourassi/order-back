@@ -1,0 +1,44 @@
+<div class="filters-container">
+
+  <div class="filter-group">
+    <label>User ID</label>
+    <input type="text" [(ngModel)]="filters.userId" placeholder="User ID">
+  </div>
+
+  <div class="filter-group">
+    <label>Status</label>
+    <select [(ngModel)]="filters.status">
+      <option value="">All</option>
+      <option value="pending">Pending</option>
+      <option value="processing">Processing</option>
+      <option value="completed">Completed</option>
+      <option value="cancelled">Cancelled</option>
+      <option value="rejected">Rejected</option>
+      <option value="paid">Paid</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Freelancer ID</label>
+    <input type="text" [(ngModel)]="filters.freelancerId" placeholder="Freelancer ID">
+  </div>
+
+  <div class="filter-group">
+    <label>Item ID</label>
+    <input type="text" [(ngModel)]="filters.itemId" placeholder="Item ID">
+  </div>
+
+  <div class="filter-group">
+    <label>Item Name</label>
+    <input
+        type="text"
+        [(ngModel)]="filters.itemName"
+        placeholder="Item name">
+    </div>
+
+  <div class="filter-actions">
+    <button class="apply-btn" (click)="applyFilters()">Apply</button>
+    <button class="reset-btn" (click)="reset()">Reset</button>
+  </div>
+
+</div>

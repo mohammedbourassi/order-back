@@ -1,0 +1,58 @@
+@if (item) {
+<div class="detail-card freelancer-card">
+
+  <h2>{{ item.title }}</h2>
+
+  <div class="info-grid">
+
+    <p><strong>Status:</strong> 
+      <span class="status" [class]="item.status">
+        {{ item.status }}
+      </span>
+    </p>
+
+    <p><strong>Buyer:</strong> {{ item.buyer_id }}</p>
+
+    <p><strong>Order ID:</strong> #{{ item.orderId }}</p>
+
+    <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+
+    <p><strong>Price:</strong> {{ item.unit_price }} DH</p>
+
+    <p><strong>Date:</strong> {{ item.created_at | date:'medium' }}</p>
+
+  </div>
+
+</div>
+}
+
+<!-- ACTIONS -->
+@if (item?.status == 'pending') {
+<div class="actions">
+
+  <button class="accept-btn"
+    (click)="onAccept()"
+    [disabled]="isLoading">
+    Accept
+  </button>
+
+  <button class="reject-btn"
+    (click)="onReject()"
+    [disabled]="isLoading">
+    Reject
+  </button>
+
+</div>
+}
+
+@if (item?.status == 'processing') {
+<div class="actions">
+
+  <button class="complete-btn"
+    (click)="onComplete()"
+    [disabled]="isLoading">
+    Complete
+  </button>
+
+</div>
+}
